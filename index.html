@@ -621,15 +621,30 @@ function bootApp() {
    AUTH TAB SWITCH
 ══════════════════════════════════════════ */
 function switchAuthTab(tab) {
-  ['login','signup','apikey'].forEach(t => {
-    document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.remove('active');
-    document.getElementById('panel' + t.charAt(0).toUpperCase() + t.slice(1)).classList.remove('active');
+  // Map tab names to exact element IDs
+  const tabIds   = { login: 'tabLogin',   signup: 'tabSignup',   apikey: 'tabApiKey'   };
+  const panelIds = { login: 'panelLogin', signup: 'panelSignup', apikey: 'panelApikey' };
+
+  // Deactivate all
+  Object.values(tabIds).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
   });
-  document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
-  document.getElementById('panel' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
-  // pre-fill api key if already saved
+  Object.values(panelIds).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('active');
+  });
+
+  // Activate selected
+  const tEl = document.getElementById(tabIds[tab]);
+  const pEl = document.getElementById(panelIds[tab]);
+  if (tEl) tEl.classList.add('active');
+  if (pEl) pEl.classList.add('active');
+
+  // Pre-fill api key if already saved
   if (tab === 'apikey' && apiKey) {
-    document.getElementById('apiKeyInput').value = apiKey;
+    const inp = document.getElementById('apiKeyInput');
+    if (inp) inp.value = apiKey;
   }
 }
 
